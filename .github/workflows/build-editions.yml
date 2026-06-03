@@ -32,6 +32,11 @@ on:
           HARBOR_USERNAME:
             required: true
 
+permissions:
+  contents: read      # Checkout repositories
+  actions: read       # Call reusable workflows
+  packages: write     # Push to container registries
+
 jobs:
     build-editions-wfm-professional-build:
         uses: IQGeo/devops-engineering-ci-public-build-multi-arch-workflow/.github/workflows/build-multi-arch.yml@main
